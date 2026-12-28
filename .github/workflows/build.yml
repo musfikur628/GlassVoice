@@ -6,6 +6,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o Sia3.zip
+      - run: |
+          sed -i -e 's/\.put(JSONObject()\.put("googleSearch", JSONObject())))/)/' -e 's/Use Google Search for addresses and never invent one\./Never invent an address./' app/src/main/java/com/glassvoice/VoiceService.kt
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
