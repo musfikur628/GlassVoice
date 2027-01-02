@@ -6,6 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o Sia4.zip
+      - run: sed -i 's/gemini-3.8-flash:generateContent/gemini-3.5-flash-lite:generateContent/' app/src/main/java/com/glassvoice/MainActivity.kt
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
